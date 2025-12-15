@@ -1,11 +1,22 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, SafeAreaView, Dimensions, Platform } from 'react-native';
 import Calculator from './src/components/Calculator';
+import {isTablet, loc, rol } from './src/utils/responsive.js';
+import { useEffect } from 'react';
+
+// import {View, Text, StyleSheet} from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
 
 export default function App() {
+  useEffect(() => {
+    if (!isWeb) {
+      loc(this);
+      return () => rol();
+    }
+  }, []);
+
   if (isWeb) {
     // Tampilan web dengan container mobile-like
     return (
@@ -20,9 +31,11 @@ export default function App() {
     );
   }
 
+
   // Tampilan mobile native
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, isTablet && styles.tabletContainer]}>
+
       <Calculator />
       <StatusBar style="light" />
     </SafeAreaView>
